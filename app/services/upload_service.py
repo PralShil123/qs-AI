@@ -89,9 +89,12 @@ class UploadService:
                 strategy_report=strategy_report
             )
 
+            if not enterprise_report:
+                enterprise_report = "# Enterprise Report\n\nReport generation unavailable at this time."
+
         except Exception as e:
 
-            enterprise_report = f"Gemini Error: {str(e)}"
+            enterprise_report = "# Enterprise Report\n\nReport generation unavailable at this time."
 
         # -----------------------------------
         # Return Everything

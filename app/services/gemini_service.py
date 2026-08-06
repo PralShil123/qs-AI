@@ -6,7 +6,7 @@ class GeminiService:
 
     def __init__(self):
         genai.configure(api_key=settings.GEMINI_API_KEY)
-        self.model = genai.GenerativeModel("gemini-2.5-flash")
+        self.model = genai.GenerativeModel("gemini-2.0-flash")
 
     def generate_summary(
         self,
@@ -109,4 +109,5 @@ Think like a McKinsey, BCG or Deloitte strategy consultant.
             return "Unable to generate report."
 
         except Exception as e:
-            return f"Gemini Error : {str(e)}"
+            print(f"Gemini Error: {str(e)}")
+            return None
